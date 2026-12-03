@@ -9,4 +9,4 @@ source/
 *.mp4
 .DS_Store
 .venv-mac
-data/
+data*/
