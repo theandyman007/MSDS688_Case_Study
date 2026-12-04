@@ -16,6 +16,10 @@ import open3d as o3d
 
 MIN_POINTS = 100
 
+# RAM cache for dense MVS, in GB. pycolmap's default is 32 GB, far more than WSL has;
+# the geometric PatchMatch pass fills it and gets OOM-killed. Lower to 2 if it still runs out.
+MVS_CACHE_GB = 3
+
 # Output folders COLMAP's PatchMatch writes into but never creates itself.
 # undistort_images() creates them empty, and Google Drive / uploads / zips often drop empty folders.
 STEREO_SUBDIRS = ('depth_maps', 'normal_maps', 'consistency_graphs')
@@ -58,9 +62,19 @@ def load_dense(colmap_dir):
     for sub in STEREO_SUBDIRS:
         (stereo_dir / sub).mkdir(parents = True, exist_ok = True)
 
+    # Cap the RAM cache (default 32 GB) so neither step gets OOM-killed
+    pm_opts = pycolmap.PatchMatchOptions()
+    pm_opts.cache_size = MVS_CACHE_GB               # PatchMatch always uses its cache
+    fusion_opts = pycolmap.StereoFusionOptions()
+    fusion_opts.use_cache = True                    # off by default: fusion would load ALL maps (~7.6 GB) up front
+    fusion_opts.cache_size = MVS_CACHE_GB           # only respected when use_cache is True
+
     try:
-        pycolmap.patch_match_stereo(str(workspace))                 # per-image depth maps
-        pycolmap.stereo_fusion(str(dense_ply), str(workspace))      # fuse depth maps -> one cloud
+        # Depth/normal maps that already exist are skipped, so a rerun picks up where a killed run stopped
+        pycolmap.patch_match_stereo(str(workspace), options = pm_opts)              # per-image depth maps
+        pycolmap.stereo_fusion(str(dense_ply), str(workspace), options = fusion_opts,
+                               output_type = 'ply')                                # fuse -> one .ply cloud
+                                                                                    # (default 'bin' writes a model)
     except Exception as e:
         raise RuntimeError(f"Dense MVS failed ({e}). This needs a CUDA build of pycolmap; "
                             f"use --source sparse instead.") from e
@@ -83,7 +97,17 @@ def clean_points(pcd, voxel = 0.0, nb_neighbors = 20, std_ratio = 2.0):
 
 
 def estimate_normals(pcd, radius = None):
-    # COLMAP's exported normals are zeros, so always recompute
+    # Dense clouds from COLMAP fusion already carry real normals from PatchMatch, oriented toward the cameras.
+    # Reuse them: re-estimating + orient_normals_consistent_tangent_plane on millions of points
+    # builds a huge neighbour graph and gets OOM-killed.
+    if pcd.has_normals():
+        lengths = np.linalg.norm(np.asarray(pcd.normals), axis = 1)
+        if np.median(lengths) > 0.5:                # sparse export_PLY writes all-zero normals, so this skips it
+            pcd.normalize_normals()                 # voxel downsampling averages normals; make them unit length again
+            print("Using COLMAP's fused normals (skipping estimation)")
+            return pcd
+
+    # Sparse cloud: COLMAP's exported normals are zeros, so compute them
     # Default radius scales with the cloud: ~2X the mean nearest-neighbour spacing
     if radius is None:
         radius = 2.0 * float(np.mean(pcd.compute_nearest_neighbor_distance()))
@@ -173,7 +197,6 @@ if __name__ == "__main__":
     p.add_argument('--density-quantile', type = float, default = 0.05,
                     help = 'trim this fraction of lowest-density vertices (0 = off)')
 
-    p.add_argument('--no-crop', action = 'store_true', help = "don't crop mesh to the point cloud's bounding box")
     p.add_argument('--no-crop', action = 'store_true', help = "don't crop mesh to the point cloud's bounding box")
 
     p.add_argument('--view', action = 'store_true', help = 'open a viewer when done')

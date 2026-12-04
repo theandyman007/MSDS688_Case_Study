@@ -407,6 +407,9 @@ def train(colmap_dir, out_dir, steps = 30_000, data_factor = 2, sh_degree = 3,
     signal.signal(signal.SIGINT, on_sigint)
 
     train_ids = scene['train_ids']
+    # FIX: index of the training frames, for the exposure regularizer below. Test frames never get an
+    # image loss, so they must not count toward the average or they absorb the drift instead.
+    train_idx_t = torch.as_tensor(train_ids, dtype = torch.long, device = device)
     t0 = time.time()
     step = start_step - 1
 
@@ -447,8 +450,10 @@ def train(colmap_dir, out_dir, steps = 30_000, data_factor = 2, sh_degree = 3,
 
             # Keep the AVERAGE correction at identity. Otherwise all corrections could drift together
             # (e.g. all 20% brighter) and the splats would drift the opposite way to compensate.
+            # FIX: average over TRAINING frames only (was color_aff.mean(0), which let the untrained
+            # test-frame corrections swing to absurd values to cancel out the training frames' drift).
             if exposure_comp:
-                loss = loss + 0.1 * (color_aff.mean(0) - eye34).pow(2).sum()
+                loss = loss + 0.1 * (color_aff[train_idx_t].mean(0) - eye34).pow(2).sum()
 
             # Shape penalty: punish needles (longest axis >> middle axis), but leave flat discs alone
             if aniso_weight > 0:
@@ -513,7 +518,7 @@ def train(colmap_dir, out_dir, steps = 30_000, data_factor = 2, sh_degree = 3,
         evaluate(params, scene, viewmats, Ks, sh_degree, bg, out_dir, device)
 
     return params
-        
+
 
 
 
@@ -550,7 +555,7 @@ if __name__ == "__main__":
 
     p.add_argument('--exposure-comp', action = 'store_true',
                    help = 'learn a per-image colour correction during training (handles exposure drift)')
-    
+
     args = p.parse_args()
 
     out = args.out or f"data/splats/{Path(args.colmap_dir).name}"
