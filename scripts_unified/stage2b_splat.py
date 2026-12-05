@@ -1,4 +1,4 @@
-"""Stage 2B: 3D Gaussian Splatting with gsplat 1.5.3 (method of scripts/Andy_Scripts/Phase_2B_gsplat/gsplat_local.ipynb / gsplat_colab.ipynb).
+"""Stage 2B: 3D Gaussian Splatting with gsplat 1.5.3.
 
 Training: SfM points initialise the Gaussians; gsplat DefaultStrategy densifies and prunes;
 loss = (1 - ssim_lambda) * L1 + ssim_lambda * (1 - SSIM); SH degree rises by one every 1000 steps

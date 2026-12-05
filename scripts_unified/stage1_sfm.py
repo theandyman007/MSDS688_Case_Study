@@ -1,4 +1,4 @@
-"""Stage 1: Structure-from-Motion with pycolmap 4.2.1 (same method as scripts/Andy_Scripts/Phase_1_SfM/sfm_pipeline.py).
+"""Stage 1: Structure-from-Motion with pycolmap 4.2.1.
 
 SIFT features with one shared camera, sequential matching, incremental mapping; the model with
 the most registered images is kept.

@@ -1,6 +1,6 @@
 """Stage 0: keep the sharpest frame from each of N equal time windows of a video.
 
-Same method as scripts/extract_frames.py: sharpness = variance of the Laplacian on a grayscale
+Method: sharpness = variance of the Laplacian on a grayscale
 copy resized to `work_width` pixels wide; the winner of each window is resized so its longest
 side is at most `max_side` and saved as JPEG.
 

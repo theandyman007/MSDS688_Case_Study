@@ -1,4 +1,4 @@
-"""Stage 2A: Poisson surface mesh (method of scripts/Andy_Scripts/Phase_2A_Poisson/mesh_local.ipynb / mesh_colab.ipynb).
+"""Stage 2A: Poisson surface mesh.
 
 Steps: load points -> crop to the subject -> statistical outlier removal -> normals (sparse:
 estimated and flipped toward the cameras that saw each point; dense: taken from fused.ply) ->
