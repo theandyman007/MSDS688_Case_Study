@@ -1,7 +1,7 @@
-"""Dense reconstruction: patch-match stereo + fusion (method of scripts/Andy_Scripts/Phase_2A_Poisson/dense_colab.ipynb).
+"""Dense reconstruction: patch-match stereo + fusion.
 
 Two backends with the same settings:
-  "pycolmap" : pycolmap-cuda12 4.2.1 (Colab / Linux). This is the backend that has been used.
+  "pycolmap" : pycolmap-cuda12 4.2.1 (Colab / Linux). Run successfully on Colab.
   "colmap"   : the official COLMAP 4.2.1 CUDA binary for Windows (COLMAP.bat). NOT TESTED:
                the option names below are checked against `COLMAP.bat <command> -h` at run time.
 Neither backend runs without an NVIDIA GPU; pip pycolmap on Windows has no CUDA.
@@ -45,7 +45,7 @@ def make_workspace(undistorted, dst):
 
 
 def timing_refs(image_dir, k=3):
-    """k reference images spread evenly over the sequence (original: frames 0, 66, 133 of 200)."""
+    """k reference images spread evenly over the sequence."""
     names = sorted(p.name for p in Path(image_dir).glob("*.jpg"))
     return [names[round(i * len(names) / k)] for i in range(k)]
 

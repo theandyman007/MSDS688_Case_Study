@@ -1,9 +1,7 @@
 """Read-only views of pipeline results for visualize.ipynb.
 
-Built from scripts/Andy_Scripts/visualization.ipynb (camera path, cameras), Phase_2B_gsplat/view_local.ipynb
-(training curves, held-out metrics, photo vs splat, interactive splat view) and
-Phase_2A_Poisson/inspect_stage1.py (sparse points with camera positions; shown with plotly here
-instead of an open3d desktop window).
+Covers frames, camera path and sparse points, dense cloud, mesh, splat training curves and
+held-out metrics, photo vs splat, an interactive splat view and a summary table.
 
 Inputs : data_unified/ (including results copied back from Colab). Never runs a stage and never
          changes pipeline outputs. Only writes when saving is turned on, and then only to
@@ -176,7 +174,7 @@ def show_sfm(r, point_limit=80_000, save=False):
     plt.tight_layout()
     _save_fig(fig, r, "sfm_camera_path", save)
     plt.show()
-    # Interactive view (replaces inspect_stage1.py's open3d window): coloured points + cameras
+    # Interactive view: coloured points + cameras
     import plotly.graph_objects as go
     pts = list(rec.points3D.values())
     idx = np.random.default_rng(0).choice(len(pts), size=min(len(pts), point_limit), replace=False)
@@ -335,7 +333,7 @@ def show_comparisons(r, rows, interactive=True, save=False):
 
 
 def splat_viewer(r, start_frame=None):
-    """Interactive novel-view renderer (view_local.ipynb). Needs an NVIDIA GPU, torch and gsplat."""
+    """Interactive novel-view renderer. Needs an NVIDIA GPU, torch and gsplat."""
     import ipywidgets as widgets
     import pycolmap
     import torch

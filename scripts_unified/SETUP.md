@@ -300,7 +300,7 @@ pip's pycolmap for Windows has no CUDA, so local dense reconstruction uses the o
 Before running, the notebook checks that `COLMAP.bat patch_match_stereo -h` and
 `stereo_fusion -h` list the options it uses. **This route has not been run.** The tested way to
 get a dense cloud is to hand dense off to a Colab GPU runtime, where `pycolmap-cuda12` is used.
-Note that the dense stage on Colab has not been run yet either (see section 9).
+The dense stage has been run successfully on Colab (see section 9).
 
 ---
 
@@ -342,11 +342,33 @@ never changes pipeline outputs.
 
 ## 9. What has been tested
 
-All tests ran on the Windows laptop described in section 2, using quick tests on one video.
+### On Colab
+
+The pipeline, including dense, has been run on a Colab GPU runtime. Every stage before splat
+training completed. The full-size splat training ran but stopped before finishing because of
+Colab's resource limits, not a pipeline error.
+
+A full-size run on one video (`IMG_9176`) recorded these results with default settings, with dense
+enabled:
+
+| Stage | Result | Approximate time |
+|---|---|---|
+| Frames | 200 frames kept | 10 min |
+| SfM | 200 of 200 frames registered, 94,681 points | 8 min |
+| Dense | 1,900,675 points | 73 min |
+| Dense mesh | 1,243,402 vertices, 2,453,984 triangles | 8 min |
+
+That runtime had Python 3.13.16, numpy 2.4.6, opencv-python 5.1.0.95, pycolmap-cuda12 4.2.1,
+open3d 0.20.0 and torch 2.14.1+cu130. Colab changes its versions over time.
+
+### On Windows
+
+These tests ran on the laptop described in section 2, using quick tests on one video. The sparse
+mesh has also run on the full-size SfM output above.
 
 | Tested | Result |
 |---|---|
-| Frames | identical frame selection to the original `extract_frames.py` |
+| Frames | identical frame selection to the earlier standalone script |
 | SfM | 30 of 30 frames registered |
 | Sparse mesh | ran |
 | Local splat training (300 and 1,000 steps) | ran, with evaluation |
@@ -364,9 +386,14 @@ All tests ran on the Windows laptop described in section 2, using quick tests on
 
 **Not tested yet:**
 
-- The Colab notebook on real Colab: the installs, the gsplat wheel build and reuse, Drive
-  mounting, and the CPU and GPU runtimes.
-- Dense reconstruction by either route: Colab `pycolmap-cuda12` or local COLMAP.
-- The dense mesh.
-- Full-size (non-quick) runs of the unified pipeline.
-- Platforms other than Windows + NVIDIA.
+- The handoff workflow on real Colab (it was tested off Colab on a simulated Drive folder).
+- The Colab CPU runtime.
+- Local dense reconstruction with COLMAP.
+- A full-size splat run from start to finish, including its evaluation, on any machine.
+- Platforms other than Windows + NVIDIA and Colab.
+
+**Known minor issues:**
+
+- After a splat resume, the `sec` values in `log.json` restart from 0 (they count time within each
+  session).
+- The run summary prints `done` for reused stages instead of `reused`.

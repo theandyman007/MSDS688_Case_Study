@@ -178,7 +178,7 @@ def check_torch_cuda():
 
 
 def gsplat_smoke_test():
-    """One forward and backward pass through gsplat's compiled CUDA code (from gsplat_local)."""
+    """One forward and backward pass through gsplat's compiled CUDA code."""
     import torch
     from gsplat.rendering import rasterization
     n = 100
@@ -205,7 +205,7 @@ def gsplat_wheel_tag():
 
 def ensure_gsplat_colab(root, legacy_dirs=()):
     """Colab: install gsplat 1.5.3 from a saved wheel that matches this runtime, else build one
-    (method of scripts/Andy_Scripts/Phase_2B_gsplat/gsplat_colab.ipynb, Block 2) and save it.
+    and save it.
 
     Wheels are kept in <root>/data_unified/_colab_wheels/<tag>/. legacy_dirs: other folders to
     search (only a folder whose name contains this runtime's torch/CUDA/Python/GPU values is used).
