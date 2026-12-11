@@ -1,11 +1,19 @@
 # 3D Scene Reconstruction from Video
 
 **A case study for Regis University class MSDS688: Artificial Intelligence**
+
 Alec Naughton, Andrew Richardson, and Tania Aguilar
 
-[![Gaussian splat of a tabletop scene, built from three videos](tania_frame_experiment/images/showpiece.png)](https://theandyman007.github.io/MSDS688_Case_Study/roosters/)
+<table>
+  <tr>
+    <td align="center"><img src="images/office_alec.jpg" width="160" alt="Gaussian splat of an office"><br><sub><b>Office</b> (Alec)</sub></td>
+    <td align="center"><img src="images/living_room_andy.jpg" width="160" alt="Gaussian splat of a living room"><br><sub><b>Living room</b> (Andy)</sub></td>
+    <td align="center"><img src="images/patio_andy.jpg" width="160" alt="Gaussian splat of a patio"><br><sub><b>Patio</b> (Andy)</sub></td>
+    <td align="center"><a href="https://theandyman007.github.io/MSDS688_Case_Study/roosters/"><img src="images/tabletop_tania.jpg" width="160" alt="Gaussian splat of a tabletop scene"></a><br><sub><b>Tabletop</b> (Tania)</sub></td>
+  </tr>
+</table>
 
-**[Open the interactive 3D viewer](https://theandyman007.github.io/MSDS688_Case_Study/roosters/)** and drag to look around the scene.
+Gaussian splats of the four scenes we reconstructed. **[Open the tabletop scene in the interactive 3D viewer](https://theandyman007.github.io/MSDS688_Case_Study/roosters/)** and drag to look around.
 
 ## Purpose
 
@@ -112,6 +120,7 @@ README.md                         this overview
 3D Reconstruction Project & Capture Guide.md
                                   background on both methods and how to film
 requirements.txt                  Python packages for the scripts
+images/                           scene images for this page
 logging_info.txt                  office scene tuning runs
 scripts/                          stage-by-stage scripts (Stages 0, 1, 2A, 2B) and Alec's README
 scripts_unified/                  unified pipeline notebooks and code, Andy's README, and SETUP.md
