@@ -1,6 +1,6 @@
-# MSDS688 Case Study: 3D Scene Reconstruction from Video
+# Unified pipeline (Andrew Richardson)
 
-A case study for Regis University class MSDS688: Artificial Intelligence.
+3D scene reconstruction from video. Part of the [MSDS688 case study](../README.md).
 
 The pipeline in `scripts_unified/` turns a smartphone video into two 3D results from the same
 set of frames, so the two methods can be compared:
@@ -213,5 +213,5 @@ Splat results will be added once a full-length training run finishes.
 
 ## More detail
 
-See [scripts_unified/SETUP.md](scripts_unified/SETUP.md) for package versions, memory settings,
+See [SETUP.md](SETUP.md) for package versions, memory settings,
 the run plan messages and notes on other platforms.
