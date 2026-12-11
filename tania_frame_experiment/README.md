@@ -4,6 +4,14 @@
 
 **[Open the interactive 3D viewer](https://theandyman007.github.io/MSDS688_Case_Study/roosters/)**
 
+## 3D viewer walkthrough
+
+A screen recording of the combined 3D model in the interactive viewer.
+
+https://github.com/user-attachments/assets/d5e90499-31cc-4355-93ae-08cb2fee5a54
+
+[Download the video](results/final_results.mp4)
+
 ## Overview
 
 This experiment looks at two roosters, two bird salt shakers, and a flower vase. Three videos were taken from three different angles, and Gaussian splatting was used to turn them into 3D models. The main question is whether training with less data makes a difference in how well the 3D model renders, and if so, how much.
@@ -45,7 +53,14 @@ Each video was processed separately with COLMAP (feature extraction, sequential 
 All runs used the same settings: 7,000 steps, spherical harmonics degree 3, max image resolution 1920, seed 42, and an evaluation every 1,000 steps.
 
 ### 5. Keeping the test set fixed
-Brush cuts the frames first and then picks the test frames. To keep the exact same 25 test frames in every run, the evaluation split was changed along with the frame count:
+
+Every run was tested on the same 25 frames (every 8th frame), and only the number of training frames changed. Think of the test frames as an exam the model never studies for. All three versions take the same exam, so any difference in score comes from how much footage they trained on.
+
+![Which frames each run trained and tested on](images/same_test_frames.png)
+
+The orange frames are the test frames, the same in every run. The green frames are what each model trained on. As the footage is cut, the nearest training frame moves from 1 frame away, to 2, then 4, which is the likely reason quality held up at 75 frames but dropped at 25.
+
+Brush cuts the frames first and then picks the test frames, so the evaluation split was changed along with the frame count to keep the same 25 test frames in every run:
 
 | Subsample frames | Evaluation split | Training frames | Test frames | Distance to nearest training frame |
 |---|---|---|---|---|
