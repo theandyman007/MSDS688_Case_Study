@@ -122,16 +122,17 @@ For the final model, every 3rd frame from all three videos (201 frames total) wa
 ## Repository layout
 
 ```
-README.md
-scripts/
-  extract_frames.py       picks the sharpest frame in each time window of a video
-  auto_extraction.py      runs extract_frames.py on every video in source/videos
+README.md                         this write-up
+images/
+  showpiece.png                   combined 3D model
+  same_test_frames.png            which frames each run trained and tested on
 notebooks/
-  analysis.ipynb          loads the results, makes the charts, written analysis
+  analysis.ipynb                  loads the results, makes the tables and charts
 results/
-  results_log.csv         one row per training run
+  results_log.csv                 one row per training run
   quality_vs_frames.png
   psnr_change_vs_frames.png
+  final_results.mp4               screen recording of the 3D viewer
 ```
 
 Videos, extracted frames, COLMAP outputs, and the trained `.ply` models are too large for GitHub. They're available in this [Google Drive folder](https://drive.google.com/drive/folders/1dbeEzHxFBNJ7KpcQ_e3JjYQz1yuwlzTf).
